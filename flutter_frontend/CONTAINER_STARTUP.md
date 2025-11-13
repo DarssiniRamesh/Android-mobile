@@ -16,4 +16,14 @@ Recommended commands to build or start (run inside Android-mobile/flutter_fronte
 - Build debug APK: `flutter build apk --debug`
 - Health check: `flutter doctor -v`
 
-If your automation uses a generic "start" step, point it at the commands above. You can also use the optional `.container.config.json` in this folder as a hint for orchestrators that support it.
+Container orchestrator hints:
+- A `.container.config.json` file is provided in this folder to explicitly set:
+  - working_directory: `Android-mobile/flutter_frontend`
+  - init/start commands (non-interactive, CI-friendly)
+- For executors that require a script entrypoint, use `container_start.sh` (also in this folder). It force-cds into this directory before running `flutter pub get` and `flutter build apk --debug`.
+
+If your automation uses a generic "start" step, point it at the commands above or invoke:
+```
+bash Android-mobile/flutter_frontend/container_start.sh
+```
+Make sure the process starts in this directory to avoid chdir failures.

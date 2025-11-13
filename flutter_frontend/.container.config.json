@@ -1,18 +1,22 @@
 {
   "name": "flutter_frontend",
-  "description": "Container configuration for Flutter mobile app executor.",
-  "workdir": "Android-mobile/flutter_frontend",
+  "description": "Flutter mobile app container for Secure Document Wallet",
+  "working_directory": "Android-mobile/flutter_frontend",
+  "init": {
+    "commands": [
+      "flutter pub get"
+    ]
+  },
   "start": {
-    "command": "flutter",
-    "args": ["run"]
+    "commands": [
+      "flutter --version",
+      "flutter doctor -v",
+      "flutter pub get",
+      "flutter build apk --debug"
+    ]
   },
-  "build": {
-    "command": "flutter",
-    "args": ["build", "apk", "--debug"]
+  "env": {
+    "CI": "true"
   },
-  "healthcheck": {
-    "command": "flutter",
-    "args": ["doctor", "-v"]
-  },
-  "notes": "Ensure the executor changes directory to Android-mobile/flutter_frontend prior to running any flutter commands. This resolves prior chdir errors."
+  "notes": "Ensure the container executor starts in Android-mobile/flutter_frontend to avoid chdir failures. Android build expects flutter { source = \"../..\" } from android/app."
 }
