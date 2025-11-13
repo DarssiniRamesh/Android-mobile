@@ -1,0 +1,18 @@
+{
+  "name": "flutter_frontend",
+  "description": "Container configuration for Flutter mobile app executor.",
+  "workdir": "Android-mobile/flutter_frontend",
+  "start": {
+    "command": "flutter",
+    "args": ["run"]
+  },
+  "build": {
+    "command": "flutter",
+    "args": ["build", "apk", "--debug"]
+  },
+  "healthcheck": {
+    "command": "flutter",
+    "args": ["doctor", "-v"]
+  },
+  "notes": "Ensure the executor changes directory to Android-mobile/flutter_frontend prior to running any flutter commands. This resolves prior chdir errors."
+}
